@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/synth.parameterManifest.schema.json",
+  "title": "Synth Parameter Manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "product",
+    "parameters"
+  ],
+  "properties": {
+    "schema": {
+      "const": "synth.parameterManifest"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "float",
+              "int",
+              "bool",
+              "enum",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "default": {},
+          "defaultByStyle": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "values": {
+            "type": "array"
+          },
+          "automatable": {
+            "type": "boolean"
+          },
+          "scaling": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "additionalProperties": true
+    },
+    "deprecatedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

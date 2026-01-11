@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/tala.definition.schema.json",
+  "title": "Tala Definition",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "id",
+    "name",
+    "system",
+    "cycle",
+    "groups",
+    "markers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tala.definition"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "system": {
+      "type": "string",
+      "enum": [
+        "carnatic",
+        "hindustani"
+      ]
+    },
+    "cycle": {
+      "type": "object",
+      "required": [
+        "matraCount",
+        "pulseUnit"
+      ],
+      "properties": {
+        "matraCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "pulseUnit": {
+          "type": "string",
+          "enum": [
+            "matra",
+            "akshara"
+          ]
+        },
+        "defaultLaya": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "vilambit",
+                "madhya",
+                "drut"
+              ]
+            },
+            "bpmHint": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 400
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "length"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256
+          },
+          "role": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "type"
+        ],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "sam",
+              "samam",
+              "arudi",
+              "tali",
+              "khali"
+            ]
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "carnatic": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "hindustani": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "renderHints": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "deprecatedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

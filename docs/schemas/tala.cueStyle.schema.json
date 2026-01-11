@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/tala.cueStyle.schema.json",
+  "title": "Tala CueStyle Pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "styles"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tala.cueStyle"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "styles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "post",
+          "families",
+          "markerMap"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "post": {
+            "type": "object",
+            "properties": {
+              "hpfHz": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
+              },
+              "optionalLpfHz": {
+                "type": "number",
+                "minimum": 1000,
+                "maximum": 20000
+              },
+              "limiter": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "normalize": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true
+          },
+          "defaults": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "families": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "modes",
+                "env"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string"
+                },
+                "modes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "freqHz",
+                      "weight"
+                    ],
+                    "properties": {
+                      "freqHz": {
+                        "type": "number",
+                        "minimum": 20,
+                        "maximum": 20000
+                      },
+                      "weight": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "env": {
+                  "type": "object",
+                  "required": [
+                    "attackMs",
+                    "excDecayMs",
+                    "ampDecayMs"
+                  ],
+                  "properties": {
+                    "attackMs": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 50
+                    },
+                    "excDecayMs": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 500
+                    },
+                    "ampDecayMs": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2000
+                    },
+                    "tailMs": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2000
+                    },
+                    "tailLevelDb": {
+                      "type": "number",
+                      "minimum": -60,
+                      "maximum": 0
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "filters": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "markerMap": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "family"
+              ],
+              "properties": {
+                "family": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "gainMult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "decayMult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "tailMult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "deprecatedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}
